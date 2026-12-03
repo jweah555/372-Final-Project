@@ -1,9 +1,9 @@
 import pool from './db.js'
 
-async function createCard(phrase, translation, language) {
+async function createCard(user_id, phrase, translation, language) {
     const result = await pool.query(
-    'INSERT INTO card (topic, question, answer, difficulty) VALUES ($1, $2, $3) RETURNING *',
-    [phrase, translation, language]
+    'INSERT INTO card (user_id, phrase, translation, language)  VALUES ($1, $2, $3, $4) RETURNING *',
+    [user_id, phrase, translation, language]
     );
     return result.rows[0];
 }
@@ -31,15 +31,15 @@ async function getCardsByUserId(id) {
   return result.rows;
 }
 
-async function getCardsByUserIdAndLanguage(language,id) {
-  const result = await pool.query('SELECT user_id, phrase, translation, language FROM card WHERE language = $1 AND user_id = $2;',[language], [id]);
+async function getCardsByUserIdAndLanguage(language, user_id) {
+  const result = await pool.query('SELECT user_id, phrase, translation, language FROM card WHERE language = $1 AND user_id = $2;',[language, user_id]);
   return result.rows;
 }
 
 async function updateCard(id, phrase, translation) {
     const result = await pool.query(
         'UPDATE card SET phrase = $1 , translation = $2 WHERE id = $3 RETURNING *',
-        [id, phrase, translation]
+        [phrase, translation, id]
     );
     return result.rows[0];
 }
