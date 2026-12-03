@@ -44,10 +44,10 @@ async function updateCard(id, phrase, translation) {
     return result.rows[0];
 }
 
-async function updateUser(id, firstName, lastName, language) {
+async function updateUser(first_name, last_name, language, id) {
     const result = await pool.query(
         'UPDATE users SET first_name = $1 , last_name = $2, language = $3 WHERE id = $4 RETURNING *',
-        [firstName, lastName, language, id]
+        [first_name, last_name, language, id]
     );
     return result.rows[0];
 }
@@ -58,7 +58,8 @@ async function deleteCard(id) {
 }
 
 async function deleteUser(id) {
-    const result = await pool.query('DELETE FROM card WHERE user_id = $1; DELETE FROM users WHERE id = $2', [id, id]);
+    await pool.query('DELETE FROM card WHERE user_id = $1', [id]);
+    const result = await pool.query('DELETE FROM users WHERE id = $1 RETURNING *' , [id])
     return  result.rows[0];
 }
 

@@ -74,6 +74,20 @@ async function updateCardController(req, res, next) {
     }
 }
 
+async function updateUserController(req, res, next) {
+     try {
+        const {id} = req.params;
+        const {first_name, last_name, language} = req.body;
+        if(!id || !first_name || !last_name || !language) {
+            return next(createHttpError(400, 'You may be missing a field'))
+         }
+        const user = await updateUser(first_name, last_name, language, id);
+        res.status(201).json(user)
+    } catch (error) {
+
+    }
+}
+
 async function getAllCardsByUserIdController(req, res, next) {
      try {
         const {id} = req.params;
@@ -102,6 +116,30 @@ async function getCardsByIdAndLanguageController(req, res, next) {
     }
 }
 
+async function deleteCardController(req, res, next) {
+    try {
+        const {id} = req.params;
+        const card = await deleteCard(id);
+
+        res.status(200).json(`Card with id ${id} deleted`);
+
+    } catch (error) {
+        
+    }
+}
+
+async function deleteUserController(req, res, next) {
+    try {
+        const {id} = req.params;
+        
+        const user = await deleteUser(id);
+
+        res.status(200).json(`User with id ${id} deleted`);
+
+    } catch (error) {
+        next(error)
+    }
+}
 
 
 
@@ -111,6 +149,9 @@ export {
     getAllCardsController,
     getAllUsersController,
     updateCardController,
+    updateUserController,
     getAllCardsByUserIdController,
-    getCardsByIdAndLanguageController
+    getCardsByIdAndLanguageController,
+    deleteCardController,
+    deleteUserController
 }

@@ -7,7 +7,10 @@ import {
     updateCardController,
     createUserController,
     getAllCardsByUserIdController,
-    getCardsByIdAndLanguageController
+    getCardsByIdAndLanguageController,
+    updateUserController,
+    deleteCardController,
+    deleteUserController
 } from '../controllers/userCards.js'
 
 const router = Router();
@@ -19,6 +22,12 @@ router.put('/:id',updateCardController)
 router.post('/createUser', createUserController)
 router.get('/:id/getUserCards',getAllCardsByUserIdController)
 router.get('/:language/:user_id', getCardsByIdAndLanguageController)
+router.put('/updateUser/:id', updateUserController)
+router.delete('/card/:id', deleteCardController);
+router.delete('/user/:id',  deleteUserController);
+
+
+
 
 
 export default router;
