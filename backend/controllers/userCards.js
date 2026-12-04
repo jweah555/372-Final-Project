@@ -1,4 +1,4 @@
-import {createCard, createUser, getAllUsers, getAllCards, getCardsByUserId,  getCardsByUserIdAndLanguage, updateCard, updateUser, deleteCard, deleteUser} from '../modules/userCards.js';
+import {createCard, getAllUsers, getAllCards, getCardsByUserId,  getCardsByUserIdAndLanguage, updateCard, updateUser, deleteCard, deleteUser} from '../modules/userCards.js';
 
 
 function createHttpError(statusCode, message) {
@@ -24,19 +24,19 @@ async function createCardController(req, res, next) {
 }
 
 
-async function createUserController(req, res, next) {
-    try {
-        const {first_name, last_name , language, user_name, password } = req.body;
-        if(!first_name || !last_name || !langauge || !user_name || !password) {
-            return next(createHttpError(400, 'You may be missing a field'))
-        }
+// async function createUserController(req, res, next) {
+//     try {
+//         const {first_name, last_name , language, user_name, password } = req.body;
+//         if(!first_name || !last_name || !langauge || !user_name || !password) {
+//             return next(createHttpError(400, 'You may be missing a field'))
+//         }
 
-        const user = await createUser(first_name, last_name , language, user_name, password)
-        res.status(201).json(user)
-    } catch (error) {
+//         const user = await createUser(first_name, last_name , language, user_name, password)
+//         res.status(201).json(user)
+//     } catch (error) {
 
-    }
-}
+//     }
+// }
 
 
 
@@ -144,7 +144,7 @@ async function deleteUserController(req, res, next) {
 
 
 export {
-    createUserController,
+    // createUserController,
     createCardController,
     getAllCardsController,
     getAllUsersController,

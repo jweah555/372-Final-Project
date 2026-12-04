@@ -5,7 +5,7 @@ import {
     getAllCardsController,
     getAllUsersController,
     updateCardController,
-    createUserController,
+    // createUserController,
     getAllCardsByUserIdController,
     getCardsByIdAndLanguageController,
     updateUserController,
@@ -19,7 +19,7 @@ router.get('/', getAllCardsController);
 router.post('/', createCardController);
 router.get('/users',  getAllUsersController)
 router.put('/:id',updateCardController)
-router.post('/createUser', createUserController)
+// router.post('/createUser', createUserController)
 router.get('/:id/getUserCards',getAllCardsByUserIdController)
 router.get('/:language/:user_id', getCardsByIdAndLanguageController)
 router.put('/updateUser/:id', updateUserController)

@@ -8,13 +8,13 @@ async function createCard(user_id, phrase, translation, language) {
     return result.rows[0];
 }
 
-async function createUser(firstName, lastName, language, userName, password) {
-    const result = await pool.query(
-    'INSERT INTO users (first_name, last_name, language, user_name, password) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-    [firstName, lastName, language, userName, password]
-    );
-    return result.rows[0];
-}
+// async function createUser(firstName, lastName, language, userName, password) {
+//     const result = await pool.query(
+//     'INSERT INTO users (first_name, last_name, language, user_name, password) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+//     [firstName, lastName, language, userName, password]
+//     );
+//     return result.rows[0];
+// }
 
 async function getAllCards() {
   const result = await pool.query('SELECT * FROM card;');
@@ -63,7 +63,7 @@ async function deleteUser(id) {
     return  result.rows[0];
 }
 
-export {createCard, createUser, getAllUsers, getAllCards, getCardsByUserId,  getCardsByUserIdAndLanguage, updateCard, updateUser, deleteCard, deleteUser}
+export {createCard, getAllUsers, getAllCards, getCardsByUserId,  getCardsByUserIdAndLanguage, updateCard, updateUser, deleteCard, deleteUser}
 
 
 
