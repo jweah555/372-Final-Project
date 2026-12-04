@@ -1,0 +1,36 @@
+.active {
+    background-color: #1d4ed8;
+}
+
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   margin: 0px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: #6AB0AF;
+    background-color: #0f172a;
+    color: white;
+
+}
+
+nav  ul {
+    display: flex;
+    flex: 1;
+    list-style: none;
+    justify-content: space-evenly;
+    align-items: center;
+    list-style: none;
+    
+}
+
+nav a {
+    position: relative;
+    top: .6rem;
+    margin-left: 1rem;
+    font-size: 1.5rem;
+}
+
+
