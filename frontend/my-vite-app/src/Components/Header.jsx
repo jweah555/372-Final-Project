@@ -11,8 +11,8 @@ function Header() {
                 <li>Translate</li>
                 <li>Cards</li>
                 <li>Profile</li>
-                <li>Settings</li>
-
+                <li>SignUp</li>
+<Link></Link>
 
             </ul>
         </nav>

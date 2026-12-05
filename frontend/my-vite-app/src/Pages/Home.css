@@ -1,3 +1,96 @@
-/* body {
-    background-color: #C23E73;
+
+
+h1 {
+  font-family: "Roboto Condensed", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+
+/* section {
+    background-color: #E65747;
 } */
+
+
+.h1 {
+  font-family: "Roboto Condensed", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+.main {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    margin: auto; 
+    flex-direction: column;
+   
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    background-color: #F8FAFC;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+    border-radius: 20px;
+}
+
+form select {
+    height: 2rem;
+    width: 8rem;
+    border-radius: 8px;
+    padding-left: 5px;
+}
+
+.lang-tabs {
+    display: flex;
+    
+    gap: 3rem;
+}
+
+.lang-tabs span {
+    position: relative;
+    top: .4rem;
+    font-size: 1.2rem;
+}
+
+.text-input {
+    display: flex;
+    gap: 1rem;
+}
+
+.text-input textarea {
+    height: 15rem;
+    width: 20rem;
+    border-width: 1px;
+    border-radius: 10px;
+   
+}
+
+button {
+    width:  8rem;
+    border-radius: 10px;
+    border-width: 1px;
+    height: 3rem;
+    font-size: 1rem;
+    background-color: #619DC6;
+    color: white;
+   
+}
+
+.btns {
+    display: flex;
+    gap: 1rem;
+}
+
+button:hover {
+    background-color: #1C2541;
+    color: white;
+}

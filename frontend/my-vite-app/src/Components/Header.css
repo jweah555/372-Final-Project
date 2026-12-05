@@ -13,7 +13,8 @@ nav {
     background-color: #6AB0AF;
     background-color: #0f172a;
     color: white;
-
+    padding-top: .5rem;
+    padding-bottom: .5rem;
 }
 
 nav  ul {
