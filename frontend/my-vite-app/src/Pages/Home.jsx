@@ -1,13 +1,16 @@
 import './Home.css'
-import {useState} from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../Components/Header'
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
-</style>
+import { useEffect, useState } from 'react';
+import apiRequest from "../api.js"
+import { useAuth } from '../useAuth.js';
+
+
 
 
 function Home() {
+    const { user } = useAuth();
+
     const [source, setSource] = useState('');
     const [translation, setTranslation] = useState('');
 

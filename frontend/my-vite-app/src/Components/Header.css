@@ -27,11 +27,32 @@ nav  ul {
     
 }
 
-nav a {
+nav li{
+    color: white;
+    font-size: 1.1rem;
     position: relative;
-    top: .6rem;
+    bottom: .2rem;
+}
+
+nav a {
+    color: white;
+    
+}
+
+nav span {
+    position: relative;
+    top: 1.5rem;
     margin-left: 1rem;
     font-size: 1.5rem;
 }
 
+
+Link {
+    text-decoration: none;
+}
+
+.no-underline {
+    text-decoration: none;
+    
+}
 

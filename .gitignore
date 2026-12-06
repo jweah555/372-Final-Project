@@ -1,3 +1,4 @@
 backend/.env
 backend/node_modules/
 frontend/my-vite-app/node_modules/
+frontend/my-vite-app/.env

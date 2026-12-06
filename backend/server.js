@@ -4,6 +4,7 @@ import session from 'express-session';
 import errorHandler from './middleware/errorHandler.js';
 import cardRouter from './routes/translate.js';
 import authRouter from './routes/auth.js';
+import cors from 'cors';
 
 if (!process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET must be set');
@@ -13,6 +14,10 @@ if (!process.env.SESSION_SECRET) {
 const app = express();
 app.use(express.json());
 
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  credentials: true
+}));
 
 app.use(session({
   secret: process.env.SESSION_SECRET,
@@ -24,6 +29,10 @@ app.use(session({
     secure: process.env.NODE_ENV === 'production'
   }
 }));
+
+
+
+
 app.use('/api/userCard', cardRouter);
 app.use('/api/auth', authRouter)
 app.use(errorHandler)
