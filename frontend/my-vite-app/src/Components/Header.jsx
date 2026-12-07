@@ -33,7 +33,7 @@ function Header() {
             <Link  className='no-underline'><li>Cards</li></Link>
             <Link to='/signup' className='no-underline'><li>SignUp</li></Link>
            
-            <button onClick={handleLogout} type="button"><li>Logout</li></button>
+            <button className='header-btn' onClick={handleLogout} type="button"><li>Logout</li></button>
            
 
 

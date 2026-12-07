@@ -41,7 +41,7 @@ nav a {
 
 nav span {
     position: relative;
-    top: 1.5rem;
+    top: .9rem;
     margin-left: 1rem;
     font-size: 1.5rem;
 }
@@ -56,3 +56,17 @@ Link {
     
 }
 
+.header-btn {
+    height: 2rem;
+    width: 6rem;
+    padding-top: 8px;
+    /* padding-bottom: 10px; */
+    background-color: #FF7171;
+    position: relative;
+    bottom: .2rem;
+  
+}
+
+.header-btn:hover {
+    background-color: #06D6A0;
+}

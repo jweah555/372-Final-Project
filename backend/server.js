@@ -3,6 +3,7 @@ import pool from './modules/db.js';
 import session from 'express-session';
 import errorHandler from './middleware/errorHandler.js';
 import cardRouter from './routes/translate.js';
+import translationRoute from './routes/translation.js'
 import authRouter from './routes/auth.js';
 import cors from 'cors';
 
@@ -35,6 +36,7 @@ app.use(session({
 
 app.use('/api/userCard', cardRouter);
 app.use('/api/auth', authRouter)
+app.use('/api/translate', translationRoute)
 app.use(errorHandler)
 
 const PORT = process.env.PORT || 3000;
