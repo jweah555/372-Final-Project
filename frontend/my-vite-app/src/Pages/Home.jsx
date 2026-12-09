@@ -45,8 +45,10 @@ function Home() {
     }
 
     return (
+        <>
+           <Header />
         <section >
-            <Header />
+         
           
             <div className='main'>
             <form onSubmit={handleSubmit}>
@@ -89,6 +91,7 @@ function Home() {
             </div>
             
         </section>
+        </>
     )
 }
 

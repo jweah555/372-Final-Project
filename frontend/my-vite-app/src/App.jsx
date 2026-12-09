@@ -5,6 +5,7 @@ import Home from './Pages/Home'
 import Login from './Pages/Login'
 import { useAuth } from './useAuth';
 import Header from './Components/Header';
+import Cards from './Pages/Cards'
 // import './App.css';
 
 function RequireAuth({ children }) {
@@ -35,6 +36,8 @@ function AppLayout() {
    
       <Routes>
         <Route path="/" element={<RequireAuth><Home/></RequireAuth>} />
+        <Route path="/cards" element={<Cards/>} />
+
    
         <Route path="/login" element={<Login mode="login" />} />
         <Route path="/signup" element={<SignUp mode="signup" />} />
