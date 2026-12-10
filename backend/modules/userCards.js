@@ -27,7 +27,7 @@ async function getAllUsers() {
 }
 
 async function getCardsByUserId(id) {
-  const result = await pool.query('SELECT phrase, translation, language FROM card WHERE user_id = $1;', [id]);
+  const result = await pool.query('SELECT id, phrase, translation, language FROM card WHERE user_id = $1;', [id]);
   return result.rows;
 }
 

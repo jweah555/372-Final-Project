@@ -2,17 +2,24 @@ import './Cards.css'
 import { useState, useEffect } from 'react';
 import DisplayCards from './DisplayCards';
 import Header from '../Components/Header';
+import { useAuth } from '../useAuth.js';
+
 
 function Cards() {
 
+    const { user, isLoading } = useAuth();
     const [cards, setCards] = useState([]);
     const [search, setSearch] = useState('');
     const [language, setLanguage] = useState('All');
 
+    function removeCard(id) {
+        setCards((prev) => prev.filter((card) => card.id !== id));
+    }
+
     useEffect(() => {
         async function fetchCards() {
             try {
-                const res = await fetch('http://localhost:3000/api/userCard/1/getUserCards');
+                const res = await fetch(`http://localhost:3000/api/userCard/${user.id}/getUserCards`);
                 if(!res.ok) {
                     throw new Error(await res.text());
                 }
@@ -28,7 +35,7 @@ function Cards() {
 
         fetchCards();
 
-    }, [])
+    }, [user])
 
     function handleClear(event) {
         event.preventDefault();
@@ -67,7 +74,7 @@ function Cards() {
                 <button type="submit">Clear</button>
 
             </form>
-            <DisplayCards data={cards}/>
+            <DisplayCards data={cards} onDelete={removeCard}/>
 
 
             </div>

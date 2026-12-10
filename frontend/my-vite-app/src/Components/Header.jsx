@@ -27,7 +27,7 @@ function Header() {
 
             <ul>
         
-            <Link  className='no-underline' ><li>Translate</li></Link>
+            <Link to='/' className='no-underline' ><li>Translate</li></Link>
             <Link className='no-underline'><li>About</li></Link>
            
             <Link to='cards'  className='no-underline'><li>Cards</li></Link>

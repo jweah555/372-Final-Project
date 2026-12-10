@@ -9,19 +9,41 @@ import { useAuth } from '../useAuth.js';
 
 
 function Home() {
-    const { user } = useAuth();
+    
+    const { user, isLoading } = useAuth();
+
     const [source, setSource] = useState('en');
     const [input, setInput] = useState('');
     const [result, setResult] = useState('es');
     const [translation, setTranslation] = useState('');
     
 
+    const addCard = async () => {
+        if(!input.trim() || !translation.trim()) {
+            alert('Please fill input')
+        }
+
+        try {
+            const results = await apiRequest(`/api/userCard`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    user_id: user.id,
+                    phrase: input,
+                    translation: translation,
+                    language: result
+                })
+            })
+             clear();
+
+        } catch(err) {
+            console.log(err);
+        }
+       
+    }
+
     const handleSubmit = async (event) => {
         event.preventDefault();
-    
-        
-
-
 
         if(source === result) {
             alert("You must choose two different language")
@@ -81,8 +103,9 @@ function Home() {
                     <textarea id='input' value={input} onChange={(e) => setInput(e.target.value)} required></textarea></div>
                     <div><textarea value={translation}></textarea></div>
                 </div>
-                <div className='btns'><button type="submit"> Traslate </button>
-                <button type="submit"> Add </button>
+                <div className='btns'>
+                <button type="submit"> Traslate </button>
+                <button type="button" onClick={addCard}> Add </button>
                 <button onClick={clear}> Clear </button>
 
                 </div>
