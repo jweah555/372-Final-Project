@@ -28,10 +28,10 @@ function Header() {
             <ul>
         
             <Link to='/' className='no-underline' ><li>Translate</li></Link>
-            <Link className='no-underline'><li>About</li></Link>
            
-            <Link to='cards'  className='no-underline'><li>Cards</li></Link>
-            <Link to='/signup' className='no-underline'><li>SignUp</li></Link>
+            <Link to='/cards'  className='no-underline'><li>Cards</li></Link>
+            <Link to='/update' className='no-underline'><li>Update Card</li></Link>
+
            
             <button className='header-btn' onClick={handleLogout} type="button"><li>Logout</li></button>
            

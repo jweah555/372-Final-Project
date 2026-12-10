@@ -6,6 +6,7 @@ import Login from './Pages/Login'
 import { useAuth } from './useAuth';
 import Header from './Components/Header';
 import Cards from './Pages/Cards'
+import Update from './Pages/Update'
 // import './App.css';
 
 function RequireAuth({ children }) {
@@ -36,11 +37,17 @@ function AppLayout() {
    
       <Routes>
         <Route path="/" element={<RequireAuth><Home/></RequireAuth>} />
-        <Route path="/cards" element={<Cards/>} />
+    
 
+        <Route path="/cards" element={<RequireAuth><Cards mode="cards"/></RequireAuth>} />
+
+        <Route path="/update" element={<RequireAuth><Update mode="update"/></RequireAuth>} />
    
         <Route path="/login" element={<Login mode="login" />} />
         <Route path="/signup" element={<SignUp mode="signup" />} />
+        
+
+
   
       </Routes>
     </>

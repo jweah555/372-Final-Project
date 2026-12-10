@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import DisplayCards from './DisplayCards';
 import Header from '../Components/Header';
 import { useAuth } from '../useAuth.js';
+import apiRequest from '../api.js';
 
 
 function Cards() {
@@ -17,13 +18,11 @@ function Cards() {
     }
 
     useEffect(() => {
+        if (!user) return;
+
         async function fetchCards() {
             try {
-                const res = await fetch(`http://localhost:3000/api/userCard/${user.id}/getUserCards`);
-                if(!res.ok) {
-                    throw new Error(await res.text());
-                }
-                const data = await res.json();
+                const data = await apiRequest(`/api/userCard/${user.id}/getUserCards`);
                 setCards(data);
                 console.log("These are the cards", data);
             } catch (err) {
@@ -49,30 +48,11 @@ function Cards() {
             <div className='cards' >
                 <h1>My Cards</h1>
             <form onSubmit={handleClear}>
-                <input
-                type="text"
-                id="search"
-                value={search}
-                placeholder=' Filter Cards '
-                onChange={(event) => setSearch(event.target.value)}
                 
-                ></input>
                 
-                <select
-                id="language"
-                value={language}
-                onChange={(event) => setLanguage(event.target.value)}
-                >
-                    <option value="All">All Languages</option>
-                    <option value="es">Spanish</option>
-                    <option value="fr">French</option>
-                    <option value="jp">Japanese</option>
-                    <option value="en">English</option>
+            
 
-                </select>
-
-                <button type="submit">Clear</button>
-
+              
             </form>
             <DisplayCards data={cards} onDelete={removeCard}/>
 

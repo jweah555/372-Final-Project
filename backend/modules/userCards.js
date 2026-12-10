@@ -36,10 +36,10 @@ async function getCardsByUserIdAndLanguage(language, user_id) {
   return result.rows;
 }
 
-async function updateCard(id, phrase, translation) {
+async function updateCard(id, phrase, translation, language) {
     const result = await pool.query(
-        'UPDATE card SET phrase = $1 , translation = $2 WHERE id = $3 RETURNING *',
-        [phrase, translation, id]
+        'UPDATE card SET phrase = $1 , translation = $2, language = $3 WHERE id = $4 RETURNING *',
+        [phrase, translation, language, id]
     );
     return result.rows[0];
 }

@@ -63,11 +63,11 @@ async function updateCardController(req, res, next) {
 
         const {id} = req.params;
 
-        const {phrase, translation} = req.body;
-        if(!phrase || !translation) {
+        const {phrase, translation, language} = req.body;
+        if(!phrase || !translation || !language) {
             return next(createHttpError(400, 'You may be missing a field'))
         }
-        const card = await updateCard(id, phrase, translation);
+        const card = await updateCard(id, phrase, translation, language);
         res.status(201).json(card)
     } catch (error) {
 

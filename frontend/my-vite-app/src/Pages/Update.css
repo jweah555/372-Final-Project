@@ -1,0 +1,22 @@
+
+
+h1 {
+    text-align: center;
+}
+
+#update-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 20rem);
+    /* width: 80%; */
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    min-height: 80vh;
+   
+}
+
+#update-cards {
+    display: flex;
+    align-items: center;
+
+}

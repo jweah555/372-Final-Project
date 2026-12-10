@@ -46,9 +46,7 @@ function DisplayCards({ data, onDelete}) {
                         <button type="button" onClick={() => deleteCard(card.id)}  className='card-btn'>
                             Delete
                         </button>
-                        <button type="button" className='card-btn'>
-                            Update
-                        </button>
+                        
                     </div>
 
                 </form>
